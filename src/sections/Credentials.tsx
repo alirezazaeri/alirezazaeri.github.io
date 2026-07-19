@@ -12,7 +12,6 @@ export function Credentials() {
             <h3>Education</h3>
             {education.map((item) => (
               <article className="education-item" key={item.institution}>
-                <p className="credential-date">{item.period}</p>
                 <h4>{item.qualification}</h4>
                 <p>{item.institution}</p>
               </article>
@@ -21,7 +20,7 @@ export function Credentials() {
           <Reveal className="credential-column" delay={0.08}>
             <h3>Certifications</h3>
             <ul className="certification-list">
-              {certifications.map(([name, date]) => <li key={name}><span>{name}</span><time>{date}</time></li>)}
+              {certifications.map((name) => <li key={name}>{name}</li>)}
             </ul>
           </Reveal>
         </div>

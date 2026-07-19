@@ -96,15 +96,15 @@ export const skillGroups = [
 ]
 
 export const education = [
-  { institution: 'University of Essex', qualification: 'MSc Computer Science', period: 'October 2024 – November 2025' },
-  { institution: 'Azad University', qualification: 'Bachelor’s Degree in Accounting', period: 'September 2014 – July 2018' },
+  { institution: 'University of Essex', qualification: 'MSc Computer Science' },
+  { institution: 'Azad University', qualification: 'Bachelor’s Degree in Accounting' },
 ]
 
 export const certifications = [
-  ['Java Developer', 'February 2015'],
-  ['Python Programming Language', 'December 2015'],
-  ['PHP & MySQL', 'August 2016'],
-  ['Laravel', 'February 2017'],
-  ['ICDL / Microsoft Software', 'November 2018'],
-  ['Web Design Fundamentals: HTML5 and CSS3', 'December 2021'],
+  'Java Developer',
+  'Python Programming Language',
+  'PHP & MySQL',
+  'Laravel',
+  'ICDL / Microsoft Software',
+  'Web Design Fundamentals: HTML5 and CSS3',
 ]
