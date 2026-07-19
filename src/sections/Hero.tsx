@@ -14,7 +14,6 @@ export function Hero() {
   return (
     <section id="home" className="hero section-anchor" aria-labelledby="hero-title">
       <ParticleNetwork />
-      <div className="hero-glow" aria-hidden="true" />
       <div className="container hero-grid">
         <div className="hero-copy">
           <motion.p className="availability" {...entrance(0.05)}><span /> AI systems · computer vision · mobile deployment</motion.p>
