@@ -1,4 +1,5 @@
-import type { ComponentProps, ReactNode } from 'react'
+import { Children, cloneElement, isValidElement } from 'react'
+import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 
 export type RevealVariant =
@@ -122,9 +123,14 @@ export function RevealGroup({
 }: RevealGroupProps) {
   const reduceMotion = useReducedMotion()
   const variants = {
-    hidden: { transition: { staggerChildren: 0.045, staggerDirection: -1 } },
-    visible: { transition: { delayChildren: delay, staggerChildren: stagger } },
+    hidden: {},
+    visible: {},
   }
+  const staggeredChildren = Children.map(children, (child, index) => {
+    if (!isValidElement(child)) return child
+    const item = child as ReactElement<{ delay?: number }>
+    return cloneElement(item, { delay: (item.props.delay ?? 0) + delay + index * stagger })
+  })
 
   return (
     <motion.div
@@ -136,7 +142,7 @@ export function RevealGroup({
       whileInView={reduceMotion ? undefined : 'visible'}
       viewport={{ once: !replay, amount: threshold, margin: viewportMargin }}
     >
-      {children}
+      {staggeredChildren}
     </motion.div>
   )
 }
@@ -152,8 +158,14 @@ export function RevealItem({
   const reduceMotion = useReducedMotion()
   const revealedState = visibleStateFor(variant)
   const variants = {
-    hidden: reduceMotion ? revealedState : hiddenState(variant, distance),
-    visible: revealedState,
+    hidden: {
+      ...(reduceMotion ? revealedState : hiddenState(variant, distance)),
+      transition: { duration: reduceMotion ? 0 : Math.min(0.46, duration * 0.58), ease: easeOut },
+    },
+    visible: {
+      ...revealedState,
+      transition: { duration: reduceMotion ? 0 : duration, delay: reduceMotion ? 0 : delay, ease: easeOut },
+    },
   }
 
   return (
@@ -161,7 +173,6 @@ export function RevealItem({
       className={className}
       data-motion-item={variant}
       variants={variants}
-      transition={{ duration: reduceMotion ? 0 : duration, delay: reduceMotion ? 0 : delay, ease: easeOut }}
     >
       {children}
     </motion.div>
