@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#060a11"/><stop offset=".62" stop-color="#0b1422"/><stop offset="1" stop-color="#0b0d18"/></linearGradient>
+    <linearGradient id="accent" x2="1"><stop stop-color="#62d9ff"/><stop offset="1" stop-color="#a991ff"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#4c8bff" stop-opacity=".28"/><stop offset="1" stop-color="#4c8bff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="925" cy="210" r="300" fill="url(#glow)"/>
+  <g fill="none" stroke="#62d9ff" stroke-opacity=".22"><path d="M760 80 1040 230 860 500 1140 520"/><path d="M720 330 980 120 1160 310"/><circle cx="760" cy="80" r="4" fill="#62d9ff"/><circle cx="1040" cy="230" r="4" fill="#62d9ff"/><circle cx="860" cy="500" r="4" fill="#a991ff"/><circle cx="980" cy="120" r="4" fill="#62d9ff"/></g>
+  <rect x="76" y="72" width="56" height="56" rx="15" fill="#111c2d" stroke="#62d9ff" stroke-opacity=".35"/>
+  <text x="91" y="110" fill="url(#accent)" font-family="Arial, sans-serif" font-size="29" font-weight="700">AZ</text>
+  <text x="76" y="290" fill="#edf4ff" font-family="Arial, sans-serif" font-size="82" font-weight="700" letter-spacing="-4">Alireza Zaeri</text>
+  <rect x="76" y="326" width="94" height="4" rx="2" fill="url(#accent)"/>
+  <text x="76" y="395" fill="#b7c5d8" font-family="Arial, sans-serif" font-size="31">AI Engineer · Machine Learning Engineer</text>
+  <text x="76" y="442" fill="#b7c5d8" font-family="Arial, sans-serif" font-size="31">Computer Vision</text>
+  <text x="76" y="542" fill="#62d9ff" font-family="Arial, sans-serif" font-size="20" letter-spacing="3">ALIREZAZAERI.GITHUB.IO</text>
+</svg>
