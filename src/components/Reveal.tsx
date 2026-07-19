@@ -70,7 +70,11 @@ function hiddenState(variant: RevealVariant, distance: number) {
   }
 }
 
-const visibleState = { opacity: 1, x: 0, y: 0, scale: 1, rotate: 0, filter: 'blur(0px)' }
+const visibleState = { opacity: 1, x: 0, y: 0, scale: 1, rotate: 0 }
+
+function visibleStateFor(variant: RevealVariant) {
+  return variant === 'blur-up' ? { ...visibleState, filter: 'blur(0px)' } : visibleState
+}
 
 export function Reveal({
   children,
@@ -86,13 +90,16 @@ export function Reveal({
   variant = 'fade-up',
 }: RevealOptions) {
   const reduceMotion = useReducedMotion()
+  const revealedState = visibleStateFor(variant)
   const variants = {
-    hidden: reduceMotion ? visibleState : hiddenState(variant, distance),
-    visible: visibleState,
+    hidden: reduceMotion ? revealedState : hiddenState(variant, distance),
+    visible: revealedState,
   }
   return (
     <motion.div
       className={className}
+      data-motion-reveal={variant}
+      data-motion-replay={replay ? 'true' : 'false'}
       variants={variants}
       initial={reduceMotion ? false : 'hidden'}
       whileInView={reduceMotion ? undefined : 'visible'}
@@ -122,6 +129,8 @@ export function RevealGroup({
   return (
     <motion.div
       className={className}
+      data-motion-group="true"
+      data-motion-replay={replay ? 'true' : 'false'}
       variants={reduceMotion ? undefined : variants}
       initial={reduceMotion ? false : 'hidden'}
       whileInView={reduceMotion ? undefined : 'visible'}
@@ -141,14 +150,16 @@ export function RevealItem({
   variant = 'fade-up',
 }: Pick<RevealOptions, 'children' | 'className' | 'delay' | 'duration' | 'distance' | 'variant'>) {
   const reduceMotion = useReducedMotion()
+  const revealedState = visibleStateFor(variant)
   const variants = {
-    hidden: reduceMotion ? visibleState : hiddenState(variant, distance),
-    visible: visibleState,
+    hidden: reduceMotion ? revealedState : hiddenState(variant, distance),
+    visible: revealedState,
   }
 
   return (
     <motion.div
       className={className}
+      data-motion-item={variant}
       variants={variants}
       transition={{ duration: reduceMotion ? 0 : duration, delay: reduceMotion ? 0 : delay, ease: easeOut }}
     >
