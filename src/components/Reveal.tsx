@@ -7,6 +7,8 @@ export type RevealVariant =
   | 'fade-in'
   | 'slide-left'
   | 'slide-right'
+  | 'diagonal-left'
+  | 'diagonal-right'
   | 'scale-up'
   | 'soft-rotate-left'
   | 'soft-rotate-right'
@@ -50,6 +52,10 @@ function hiddenState(variant: RevealVariant, distance: number) {
       return { opacity: 0, x: -distance }
     case 'slide-right':
       return { opacity: 0, x: distance }
+    case 'diagonal-left':
+      return { opacity: 0, x: -distance, y: distance * 0.42, scale: 0.975 }
+    case 'diagonal-right':
+      return { opacity: 0, x: distance, y: distance * 0.42, scale: 0.975 }
     case 'scale-up':
       return { opacity: 0, y: distance * 0.55, scale: 0.96 }
     case 'soft-rotate-left':
