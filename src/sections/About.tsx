@@ -1,5 +1,5 @@
 import { Cpu, Layers3, Smartphone } from 'lucide-react'
-import { Reveal } from '../components/Reveal'
+import { Reveal, RevealGroup, RevealItem } from '../components/Reveal'
 import { SectionIntro } from '../components/SectionIntro'
 
 const focus = [
@@ -17,15 +17,15 @@ export function About() {
           <p className="lead">I focus on artificial intelligence, machine learning, computer vision and practical application development.</p>
           <p>My work connects Python-based ML pipelines, deep learning and careful model evaluation with TensorFlow Lite deployment and Android integration. I enjoy making the full path clear and reliable: from experimentation to a usable on-device application.</p>
         </Reveal>
-        <div className="focus-grid">
+        <RevealGroup className="focus-grid" stagger={0.15} threshold={0.24}>
           {focus.map(({ icon: Icon, label, text }, index) => (
-            <Reveal className="focus-item" delay={index * 0.07} key={label} variant={index === 0 ? 'slide-left' : index === 1 ? 'scale-up' : 'slide-right'}>
+            <RevealItem className="focus-item" duration={0.9} distance={62} key={label} variant={index === 0 ? 'slide-left' : index === 1 ? 'scale-up' : 'slide-right'}>
               <span className="focus-icon"><Icon aria-hidden="true" /></span>
               <h3>{label}</h3>
               <p>{text}</p>
-            </Reveal>
+            </RevealItem>
           ))}
-        </div>
+        </RevealGroup>
       </div>
     </section>
   )
