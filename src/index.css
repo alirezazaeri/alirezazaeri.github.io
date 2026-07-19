@@ -55,7 +55,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.035em; }
 .section-anchor { scroll-margin-top: calc(var(--nav-height) + 26px); }
 .section-intro { max-width: 760px; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
 .eyebrow, .card-kicker { margin-bottom: 18px; color: var(--cyan); font-size: .73rem; font-weight: 720; letter-spacing: .17em; text-transform: uppercase; }
-.section-intro h2, .contact h2 { max-width: 740px; margin-bottom: 20px; font-size: clamp(2.15rem, 5vw, 4.35rem); line-height: 1.07; }
+.section-intro h2, .contact h2 { max-width: 740px; margin-bottom: 20px; font-size: clamp(2rem, 4.3vw, 3.8rem); line-height: 1.09; }
 .section-description { max-width: 640px; color: var(--muted); font-size: 1.04rem; line-height: 1.8; }
 
 .site-header { position: fixed; inset: 0 0 auto; z-index: 100; height: var(--nav-height); background: rgba(6, 10, 17, .66); border-bottom: 1px solid rgba(255,255,255,.065); backdrop-filter: blur(18px) saturate(130%); transition: background var(--duration-base) ease, border-color var(--duration-base) ease, box-shadow var(--duration-base) ease; }
@@ -270,7 +270,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.035em; }
   .hero-actions .button-primary { flex-basis: 100%; }
   .section { padding-block: 76px; }
   .section-intro { margin-bottom: 38px; }
-  .section-intro h2, .contact h2 { font-size: 2.25rem; }
+  .section-intro h2, .contact h2 { font-size: clamp(2rem, 9vw, 2.15rem); }
   .skill-grid { grid-template-columns: 1fr; }
   .skill-card { min-height: auto; }
   .project-image { height: 230px; padding: 12px; }
