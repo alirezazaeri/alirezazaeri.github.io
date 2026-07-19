@@ -15,7 +15,7 @@ export function About() {
         <Reveal><SectionIntro eyebrow="01 / About" title="Building AI that moves from model to useful product." /></Reveal>
         <Reveal className="about-copy" delay={0.08}>
           <p className="lead">I focus on artificial intelligence, machine learning, computer vision and practical application development.</p>
-          <p>My work connects Python-based ML pipelines, deep learning and careful model evaluation with TensorFlow Lite deployment and Android integration. I enjoy making the full path—from experimentation to a usable, on-device application—clear and reliable.</p>
+          <p>My work connects Python-based ML pipelines, deep learning and careful model evaluation with TensorFlow Lite deployment and Android integration. I enjoy making the full path clear and reliable: from experimentation to a usable on-device application.</p>
         </Reveal>
         <div className="focus-grid">
           {focus.map(({ icon: Icon, label, text }, index) => (
