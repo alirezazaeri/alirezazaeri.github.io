@@ -48,8 +48,13 @@ export function Navigation() {
 
   useEffect(() => {
     document.body.classList.toggle('menu-open', open)
-    if (open) requestAnimationFrame(() => menuRef.current?.querySelector<HTMLAnchorElement>('a')?.focus())
-    return () => document.body.classList.remove('menu-open')
+    const focusTimer = open
+      ? window.setTimeout(() => menuRef.current?.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true }), 50)
+      : undefined
+    return () => {
+      document.body.classList.remove('menu-open')
+      if (focusTimer !== undefined) window.clearTimeout(focusTimer)
+    }
   }, [open])
 
   return (
