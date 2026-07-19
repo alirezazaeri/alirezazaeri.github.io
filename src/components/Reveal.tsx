@@ -86,11 +86,16 @@ export function Reveal({
   variant = 'fade-up',
 }: RevealOptions) {
   const reduceMotion = useReducedMotion()
+  const variants = {
+    hidden: reduceMotion ? visibleState : hiddenState(variant, distance),
+    visible: visibleState,
+  }
   return (
     <motion.div
       className={className}
-      initial={reduceMotion ? false : hiddenState(variant, distance)}
-      whileInView={reduceMotion ? undefined : visibleState}
+      variants={variants}
+      initial={reduceMotion ? false : 'hidden'}
+      whileInView={reduceMotion ? undefined : 'visible'}
       viewport={{ once: !replay, amount: threshold, margin: viewportMargin }}
       transition={{ duration: reduceMotion ? 0 : duration, delay: reduceMotion ? 0 : delay + staggerIndex * stagger, ease: easeOut }}
     >
