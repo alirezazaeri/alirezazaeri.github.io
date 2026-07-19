@@ -209,6 +209,8 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.035em; }
 .contact-inner { max-width: 900px; }
 .contact-inner > p:not(.eyebrow) { color: var(--muted); font-size: 1.05rem; }
 .contact-links { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; max-width: 700px; margin-top: 42px; }
+.contact-link-wrap, .contact-link-wrap .contact-link { height: 100%; }
+.contact-link-wrap .contact-link { width: 100%; }
 .contact-link { display: flex; align-items: center; gap: 16px; min-height: 92px; padding: 18px 22px; border: 1px solid var(--line); border-radius: var(--radius-md); background: linear-gradient(145deg, rgba(15,24,38,.66), rgba(9,16,26,.72)); transition: border-color var(--duration-base) ease, transform var(--duration-base) var(--ease-out), background var(--duration-base) ease, box-shadow var(--duration-base) ease; }
 .contact-link > span:first-child { flex: 1; display: flex; align-items: center; gap: 16px; }
 .contact-link:hover { transform: translateY(-3px); border-color: var(--line-strong); background: linear-gradient(145deg, rgba(18,30,47,.78), rgba(10,18,29,.82)); box-shadow: 0 20px 48px rgba(0,0,0,.18); }
