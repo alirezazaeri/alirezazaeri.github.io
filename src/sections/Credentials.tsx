@@ -8,7 +8,7 @@ export function Credentials() {
       <div className="container">
         <Reveal><SectionIntro eyebrow="07 / Education & Certifications" title="Formal study, backed by continuous learning." /></Reveal>
         <div className="credentials-grid">
-          <Reveal className="credential-column" variant="left">
+          <Reveal className="credential-column" variant="slide-left">
             <h3>Education</h3>
             {education.map((item) => (
               <article className="education-item" key={item.institution}>
@@ -17,7 +17,7 @@ export function Credentials() {
               </article>
             ))}
           </Reveal>
-          <Reveal className="credential-column" delay={0.08} variant="right">
+          <Reveal className="credential-column" delay={0.08} variant="slide-right">
             <h3>Certifications</h3>
             <ul className="certification-list">
               {certifications.map((name) => <li key={name}>{name}</li>)}

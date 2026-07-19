@@ -9,7 +9,7 @@ export function Apps() {
     <section id="apps" className="section section-tinted section-anchor">
       <div className="container">
         <Reveal><SectionIntro eyebrow="04 / Published Android applications" title="Computer vision, delivered on-device." description="Offline-first mobile experiences built with Kotlin, Jetpack Compose and TensorFlow Lite." /></Reveal>
-        <div className="app-grid">{applications.map((app, index) => <Reveal key={app.title} delay={index * 0.08} variant={index === 0 ? 'left' : 'right'}><AppCard app={app} /></Reveal>)}</div>
+        <div className="app-grid">{applications.map((app, index) => <Reveal key={app.title} delay={index * 0.08} variant={index === 0 ? 'slide-left' : 'slide-right'}><AppCard app={app} /></Reveal>)}</div>
         <Reveal className="developer-link"><ExternalLink href="https://play.google.com/store/apps/developer?id=Alireza+Zaeri+%26+Fatemeh+Sabourinia">View the complete Google Play developer page</ExternalLink></Reveal>
       </div>
     </section>
