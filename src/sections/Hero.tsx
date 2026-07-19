@@ -21,7 +21,7 @@ export function Hero() {
             <span>Alireza</span>
             <span className="outline-name">Zaeri</span>
           </motion.h1>
-          <motion.p className="hero-role" {...entrance(0.2)}>AI Engineer <i /> Machine Learning Engineer <i /> Computer Vision</motion.p>
+          <motion.p className="hero-role" {...entrance(0.2)}>AI Engineer <span className="role-separator" aria-hidden="true" /> Machine Learning Engineer <span className="role-separator" aria-hidden="true" /> Computer Vision</motion.p>
           <motion.p className="hero-summary" {...entrance(0.28)}>
             I develop end-to-end machine learning solutions and practical AI applications—from Python-based workflows and computer vision models to on-device mobile experiences.
           </motion.p>
