@@ -6,8 +6,9 @@ import { ExternalLink } from './ExternalLink'
 
 export function AppCard({ app }: { app: PortfolioItem }) {
   const reduceMotion = useReducedMotion()
+  const accentClass = app.title === 'Dog Breed Identifier' ? 'app-card-cyan' : 'app-card-violet'
   return (
-    <motion.article className="app-card" whileHover={reduceMotion ? undefined : { y: -4 }} transition={{ duration: 0.2 }}>
+    <motion.article className={`app-card ${accentClass}`} whileHover={reduceMotion ? undefined : { y: -3 }} transition={{ duration: 0.24 }}>
       <div className="phone-stage" aria-label={`${app.title} application screenshots`}>
         {app.images.map((image, index) => (
           <div className={`phone-frame phone-${index + 1}`} key={image.src}>
