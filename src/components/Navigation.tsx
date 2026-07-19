@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'
+import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { GitHubIcon } from './BrandIcon'
 
@@ -22,6 +23,9 @@ export function Navigation() {
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const ids = useMemo(() => links.map(([id]) => id), [])
   const activeId = useActiveSection(ids)
+  const reduceMotion = useReducedMotion()
+  const { scrollYProgress } = useScroll()
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 26, mass: 0.22 })
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 16)
@@ -79,6 +83,7 @@ export function Navigation() {
           {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
       </nav>
+      {!reduceMotion && <motion.div className="scroll-progress" style={{ scaleX: smoothProgress }} aria-hidden="true" />}
     </header>
   )
 }
