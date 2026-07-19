@@ -17,17 +17,32 @@ const links = [
 
 export function Navigation() {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const ids = useMemo(() => links.map(([id]) => id), [])
   const activeId = useActiveSection(ids)
 
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => event.key === 'Escape' && setOpen(false)
+    const handleScroll = () => setScrolled(window.scrollY > 16)
+    const handleResize = () => window.innerWidth > 860 && setOpen(false)
+    handleScroll()
     window.addEventListener('keydown', closeOnEscape)
-    return () => window.removeEventListener('keydown', closeOnEscape)
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    window.addEventListener('resize', handleResize)
+    return () => {
+      window.removeEventListener('keydown', closeOnEscape)
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', handleResize)
+    }
   }, [])
 
+  useEffect(() => {
+    document.body.classList.toggle('menu-open', open)
+    return () => document.body.classList.remove('menu-open')
+  }, [open])
+
   return (
-    <header className="site-header">
+    <header className={`site-header ${scrolled ? 'is-scrolled' : ''} ${open ? 'menu-visible' : ''}`}>
       <nav className="nav-shell" aria-label="Primary navigation">
         <a className="monogram" href="#home" aria-label="AZ. — Alireza Zaeri home">AZ<span>.</span></a>
         <div className={`nav-links ${open ? 'is-open' : ''}`} id="primary-menu">
