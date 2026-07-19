@@ -229,7 +229,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.035em; }
   .nav-links a { font-size: .68rem; }
   .hero-grid { grid-template-columns: 1fr; }
   .hero-index { display: none; }
-  .project-image { height: 250px; }
+  .project-image { height: 270px; }
   .phone-stage { height: 370px; }
   .phone-frame { width: 152px; height: 310px; }
 }
@@ -274,8 +274,10 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.035em; }
   .section-intro h2, .contact h2 { font-size: 2.25rem; }
   .skill-grid { grid-template-columns: 1fr; }
   .skill-card { min-height: auto; }
-  .project-image { height: 215px; }
-  .project-content, .app-content { padding: 24px 21px 26px; }
+  .project-image { height: 230px; padding: 12px; }
+  .project-image::after { inset: 12px; }
+  .project-number { top: 21px; right: 21px; }
+  .project-content, .app-content { min-height: auto; padding: 24px 21px 26px; }
   .project-content h3, .app-content h3 { font-size: 1.35rem; }
   .phone-stage { height: 325px; gap: 9px; }
   .phone-frame { width: 132px; height: 274px; border-width: 5px; }
@@ -283,10 +285,13 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.035em; }
   .statement-card { min-height: 360px; padding: 32px 25px; }
   .statement-icon { margin-bottom: 48px; }
   .certification-list li { grid-template-columns: 1fr; gap: 7px; }
+  .certification-list span { overflow-wrap: anywhere; }
   .certification-list time { text-align: left; }
   .contact { padding-block: 95px; }
   .contact-links { grid-template-columns: 1fr; }
   .footer-inner { min-height: 100px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 8px; }
+  .developer-link { justify-content: flex-start; }
+  .developer-link a { max-width: 100%; line-height: 1.45; }
 }
 @media (max-width: 360px) {
   .hero h1 { font-size: 3.65rem; }
