@@ -20,7 +20,7 @@ export function About() {
         <div className="focus-grid">
           {focus.map(({ icon: Icon, label, text }, index) => (
             <Reveal className="focus-item" delay={index * 0.06} key={label}>
-              <Icon aria-hidden="true" />
+              <span className="focus-icon"><Icon aria-hidden="true" /></span>
               <h3>{label}</h3>
               <p>{text}</p>
             </Reveal>
