@@ -24,23 +24,26 @@ export function Navigation() {
   const activeId = useActiveSection(ids)
 
   useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 16)
+    const handleResize = () => window.innerWidth > 860 && setOpen(false)
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    window.addEventListener('resize', handleResize)
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', handleResize)
+    }
+  }, [])
+
+  useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && open) {
         setOpen(false)
         requestAnimationFrame(() => menuButtonRef.current?.focus())
       }
     }
-    const handleScroll = () => setScrolled(window.scrollY > 16)
-    const handleResize = () => window.innerWidth > 860 && setOpen(false)
-    handleScroll()
     window.addEventListener('keydown', closeOnEscape)
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    window.addEventListener('resize', handleResize)
-    return () => {
-      window.removeEventListener('keydown', closeOnEscape)
-      window.removeEventListener('scroll', handleScroll)
-      window.removeEventListener('resize', handleResize)
-    }
+    return () => window.removeEventListener('keydown', closeOnEscape)
   }, [open])
 
   useEffect(() => {

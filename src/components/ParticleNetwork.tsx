@@ -197,7 +197,7 @@ export function ParticleNetwork() {
     resize()
     draw(0)
     window.addEventListener('resize', handleResize)
-    window.addEventListener('pointermove', handlePointer, { passive: true })
+    if (pointerQuery.matches) window.addEventListener('pointermove', handlePointer, { passive: true })
     document.addEventListener('visibilitychange', handleVisibility)
     motionQuery.addEventListener('change', handleMotionPreference)
 
@@ -205,7 +205,7 @@ export function ParticleNetwork() {
       cancelAnimationFrame(frame)
       cancelAnimationFrame(resizeFrame)
       window.removeEventListener('resize', handleResize)
-      window.removeEventListener('pointermove', handlePointer)
+      if (pointerQuery.matches) window.removeEventListener('pointermove', handlePointer)
       document.removeEventListener('visibilitychange', handleVisibility)
       motionQuery.removeEventListener('change', handleMotionPreference)
     }
