@@ -96,8 +96,7 @@ export const skillGroups = [
 ]
 
 export const education = [
-  { institution: 'University of Essex', qualification: 'MSc Computer Science' },
-  { institution: 'Azad University', qualification: 'Bachelor’s Degree in Accounting' },
+  { institution: 'University of Essex', qualification: 'MSc Advanced Computer Science' },
 ]
 
 export const certifications = [
